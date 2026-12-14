@@ -37,10 +37,12 @@ export const ArrowUpIcon = (props) => (
   </svg>
 )
 
-export const ShareIcon = (props) => (
-  <svg {...base} {...props}>
-    <path d="M12 3v12M7 8l5-5 5 5" />
-    <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+// Phone with a downward arrow entering from the top: "install on phone".
+export const InstallMobileIcon = (props) => (
+  <svg {...base} width={20} height={20} {...props}>
+    <path d="M9 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 16.5 3H15" />
+    <path d="M12 2v10M8.5 8.5 12 12l3.5-3.5" />
+    <path d="M10 17.5h4" />
   </svg>
 )
 

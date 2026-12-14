@@ -875,6 +875,14 @@
   color: var(--muted) !important;
 }
 
+.install-version {
+  margin-top: 4px !important;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted) !important;
+  font-variant-numeric: tabular-nums;
+}
+
 .install-credit a {
   color: var(--accent);
   font-weight: 650;

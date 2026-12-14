@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import logo from './assets/logo.webp'
-import { ShareIcon } from './Icons.jsx'
+import { InstallMobileIcon } from './Icons.jsx'
+import { version } from '../package.json'
 
 export default function InstallLogo({ children }) {
   const promptRef = useRef(null)
@@ -88,8 +89,8 @@ export default function InstallLogo({ children }) {
       </button>
       {children}
       <button type="button" className="icon-button brand-action" onClick={openDialog}
-        aria-label="App installieren und teilen" aria-haspopup="dialog" title="App installieren & teilen">
-        <ShareIcon />
+        aria-label="App installieren" aria-haspopup="dialog" title="App installieren">
+        <InstallMobileIcon />
       </button>
       <dialog ref={dialogRef} className="install-dialog" aria-labelledby="install-title" aria-describedby="install-description">
         <form method="dialog" className="install-close-form">
@@ -147,6 +148,7 @@ export default function InstallLogo({ children }) {
           made with <span className="install-credit-love" role="img" aria-label="love">❤️</span> by{' '}
           <a href="https://www.instagram.com/kramerkuenstler/" target="_blank" rel="noopener noreferrer">Ändu</a>
         </p>
+        <p className="install-version">Version {version}</p>
       </dialog>
     </>
   )
