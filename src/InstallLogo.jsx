@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import logo from './assets/logo.webp'
+import { InstallMobileIcon } from './Icons.jsx'
+import { version } from '../package.json'
 
-export default function InstallLogo() {
+export default function InstallLogo({ children }) {
   const promptRef = useRef(null)
   const dialogRef = useRef(null)
   const busyRef = useRef(false)
@@ -10,8 +12,8 @@ export default function InstallLogo() {
   const [canInstall, setCanInstall] = useState(false)
   const [copyStatus, setCopyStatus] = useState('')
   const pageUrl = window.location.href
-  const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const isApple = !/Android/i.test(navigator.userAgent) && (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
 
   useEffect(() => {
     const capturePrompt = (event) => {
@@ -60,6 +62,16 @@ export default function InstallLogo() {
     }
   }
 
+  const canShare = typeof navigator.share === 'function'
+
+  const handleShare = async () => {
+    try {
+      await navigator.share({ title: 'Latin Events Switzerland', url: pageUrl })
+    } catch {
+      // Share sheet dismissed or unavailable.
+    }
+  }
+
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(pageUrl)
@@ -74,6 +86,11 @@ export default function InstallLogo() {
       <button type="button" className="brand-logo-link brand-logo-button" onClick={openDialog}
         aria-label="Latin Events Switzerland – Installieren und Teilen" aria-haspopup="dialog">
         <img src={logo} alt="Latin Events Switzerland" className="brand-logo" />
+      </button>
+      {children}
+      <button type="button" className="icon-button brand-action" onClick={openDialog}
+        aria-label="App installieren" aria-haspopup="dialog" title="App installieren">
+        <InstallMobileIcon />
       </button>
       <dialog ref={dialogRef} className="install-dialog" aria-labelledby="install-title" aria-describedby="install-description">
         <form method="dialog" className="install-close-form">
@@ -105,10 +122,15 @@ export default function InstallLogo() {
           </>
         ))}
         {canInstall && !installed && (
-          <p><button type="button" onClick={handleInstall}>App installieren</button></p>
+          <p><button type="button" className="install-primary" onClick={handleInstall}>App installieren</button></p>
         )}
         <section className="install-sharing" aria-labelledby="sharing-title">
         <h2 id="sharing-title">Sharing is caring</h2>
+        {canShare && (
+          <button type="button" className="install-primary install-share" onClick={handleShare}>
+            Link teilen
+          </button>
+        )}
         <div className="install-page-link">
           <a href={pageUrl}>{pageUrl}</a>
           <button type="button" className="install-copy-button" onClick={handleCopyLink}
@@ -126,6 +148,7 @@ export default function InstallLogo() {
           made with <span className="install-credit-love" role="img" aria-label="love">❤️</span> by{' '}
           <a href="https://www.instagram.com/kramerkuenstler/" target="_blank" rel="noopener noreferrer">Ändu</a>
         </p>
+        <p className="install-version">Version {version}</p>
       </dialog>
     </>
   )

@@ -1,6 +1,6 @@
 # Latin Events Switzerland
 
-A React app for finding upcoming Latin dance events, with a desktop table, mobile event cards, and filters for region, event type, and start date. Python crawlers collect data from latino.ch, bachata-bern.ch, and dimelocantando.ch. The project folder is named `latin-events-bern`; the GitHub repository is [aendu/latin-events-be](https://github.com/aendu/latin-events-be).
+A mobile-first React app for finding upcoming Latin dance events: day-grouped event cards with sticky day headers, a sticky filter bar (region, start date, event-type chips), dark and light themes, and a sidebar layout on desktop. Python crawlers collect data from latino.ch, bachata-bern.ch, and dimelocantando.ch. The project folder is named `latin-events-bern`; the GitHub repository is [aendu/latin-events-be](https://github.com/aendu/latin-events-be).
 
 
 ## Tools
@@ -217,7 +217,9 @@ To refresh manually on GitHub, open **Actions → Update events data → Run wor
 
 | Path | Purpose |
 | --- | --- |
-| `src/App.jsx` | CSV loading, filters, desktop/mobile views, and logo navigation |
+| `src/App.jsx` | CSV loading, filters, event list and cards, title display cleanup |
+| `src/InstallLogo.jsx` | Install / share / about dialog |
+| `src/Icons.jsx` | Inline SVG icons |
 | `src/App.css`, `src/index.css` | Responsive layout and shared styles |
 | `src/assets/` | Logo and icons |
 | `public/events.csv` | Merged CSV shipped with the app and read from GitHub in production |
